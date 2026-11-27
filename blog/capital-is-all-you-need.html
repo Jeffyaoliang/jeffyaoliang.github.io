@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capital Is All You Need — Yaoliang Bian</title>
+<meta name="author" content="Yaoliang Bian">
+<meta name="description" content="An essay on capital, compute, intelligence, self-improvement, and the economics of self-scaling intelligence.">
+<link rel="canonical" href="https://jeffyaoliang.github.io/blog/capital-is-all-you-need.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Capital Is All You Need"><meta property="og:description" content="The economics of self-scaling intelligence."><meta property="og:url" content="https://jeffyaoliang.github.io/blog/capital-is-all-you-need.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Capital Is All You Need"><meta name="twitter:description" content="Capital, intelligence, self-improvement, and the feedback loop between them.">
+<style>:root{color-scheme:light;--ink:#182c35;--muted:#5b6e73;--accent:#087e83;--paper:#fffdf8;--line:#dce4e1}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.85 Georgia,"Noto Serif CJK SC","Songti SC",serif}main{max-width:850px;margin:auto;padding:64px 34px 90px}.kicker,nav,.meta,footer,.reader{font-family:system-ui,-apple-system,sans-serif}.kicker{font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(38px,6vw,58px);line-height:1.1;letter-spacing:-.04em;margin:20px 0}h2{font-size:27px;line-height:1.3;margin:48px 0 18px}p{margin:0 0 19px}.subtitle{font-size:21px;color:var(--muted)}.meta{font-size:13px;color:var(--muted)}nav{display:flex;flex-wrap:wrap;gap:18px;margin:29px 0 42px;font-size:14px}a{color:var(--accent);text-underline-offset:4px}.thesis{font-size:23px;line-height:1.6;border-block:1px solid var(--line);padding:23px 0;margin:34px 0}blockquote{border-left:3px solid var(--accent);padding:12px 24px;margin:30px 0;background:#eef4f1;font-size:21px}ul{padding-left:25px}li{padding-bottom:8px}.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center;font-size:20px;padding:22px 10px;background:#f2f4ef;border-radius:10px;margin:28px 0;overflow:auto}.note{background:#f2f4ef;padding:18px 22px;font-size:15px}.note p{margin:8px 0}section[lang="zh-CN"]{font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif}section[lang="zh-CN"] p{line-height:2}footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:24px;margin-top:65px}.reader{border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:22px 0 32px;font-size:14px;line-height:1.6}.reader summary{color:var(--accent);cursor:pointer;font-weight:650}.reader textarea{width:100%;min-height:125px;padding:12px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);font:13px/1.5 system-ui,sans-serif}.reader .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.reader button,.reader a{padding:8px 12px;border:1px solid var(--accent);border-radius:7px;background:transparent;color:var(--accent);font:600 13px system-ui,sans-serif;text-decoration:none}.reader .status{color:var(--muted);font-size:12px}@media(max-width:600px){main{padding:32px 20px}body{font-size:17px}h2{font-size:24px}.thesis{font-size:20px}}@media print{.reader{display:none}}</style></head>
+<body><main>
+<header>
+<div class="kicker">Research notes · AI economics</div>
+<h1>Capital Is All You Need</h1>
+<p class="subtitle">The Economics of Self-Scaling Intelligence · 资本与自我规模化智能的经济学</p>
+<p class="meta">Yaoliang Bian (Jeff) · November 27, 2026 · Personal speculative essay</p>
+<nav><a href="/">← Home</a><a href="#english">English</a><a href="#chinese">中文</a><a href="#notes">Notes</a></nav>
+<details class="reader"><summary>用 AI 阅读和讨论 · ChatGPT / Claude / Gemini</summary>
+<p>选择一个 AI，在新对话中讨论这篇文章。也可以复制提示词。</p>
+<textarea id="read-zh" readonly>请阅读卞耀亮（Jeff）的文章：https://jeffyaoliang.github.io/blog/capital-is-all-you-need.html#chinese
+
+请用中文讨论文章关于资本、算力、智能、经济价值、自我改进与“资本—智能闭环”的核心论点。区分已知事实、理论假设与 speculative claims，指出最强反例，并讨论哪些预测可以被未来数据或实验检验。</textarea>
+<div class="actions"><button type="button" onclick="copyPrompt('read-zh')">复制中文提示词</button><a href="https://chatgpt.com/?q=%E8%AF%B7%E9%98%85%E8%AF%BB%E5%8D%9E%E8%80%80%E4%BA%AE%EF%BC%88Jeff%EF%BC%89%E7%9A%84%E6%96%87%E7%AB%A0%EF%BC%9Ahttps%3A%2F%2Fjeffyaoliang.github.io%2Fblog%2Fcapital-is-all-you-need.html%23chinese%0A%0A%E8%AF%B7%E7%94%A8%E4%B8%AD%E6%96%87%E8%AE%A8%E8%AE%BA%E6%96%87%E7%AB%A0%E5%85%B3%E4%BA%8E%E8%B5%84%E6%9C%AC%E3%80%81%E7%AE%97%E5%8A%9B%E3%80%81%E6%99%BA%E8%83%BD%E3%80%81%E7%BB%8F%E6%B5%8E%E4%BB%B7%E5%80%BC%E3%80%81%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B%E4%B8%8E%E2%80%9C%E8%B5%84%E6%9C%AC%E2%80%94%E6%99%BA%E8%83%BD%E9%97%AD%E7%8E%AF%E2%80%9D%E7%9A%84%E6%A0%B8%E5%BF%83%E8%AE%BA%E7%82%B9%E3%80%82%E5%8C%BA%E5%88%86%E5%B7%B2%E7%9F%A5%E4%BA%8B%E5%AE%9E%E3%80%81%E7%90%86%E8%AE%BA%E5%81%87%E8%AE%BE%E4%B8%8E%20speculative%20claims%EF%BC%8C%E6%8C%87%E5%87%BA%E6%9C%80%E5%BC%BA%E5%8F%8D%E4%BE%8B%EF%BC%8C%E5%B9%B6%E8%AE%A8%E8%AE%BA%E5%93%AA%E4%BA%9B%E9%A2%84%E6%B5%8B%E5%8F%AF%E4%BB%A5%E8%A2%AB%E6%9C%AA%E6%9D%A5%E6%95%B0%E6%8D%AE%E6%88%96%E5%AE%9E%E9%AA%8C%E6%A3%80%E9%AA%8C%E3%80%82" target="_blank" rel="noopener noreferrer">Read in ChatGPT ↗</a><a href="https://claude.ai/new?q=%E8%AF%B7%E9%98%85%E8%AF%BB%E5%8D%9E%E8%80%80%E4%BA%AE%EF%BC%88Jeff%EF%BC%89%E7%9A%84%E6%96%87%E7%AB%A0%EF%BC%9Ahttps%3A%2F%2Fjeffyaoliang.github.io%2Fblog%2Fcapital-is-all-you-need.html%23chinese%0A%0A%E8%AF%B7%E7%94%A8%E4%B8%AD%E6%96%87%E8%AE%A8%E8%AE%BA%E6%96%87%E7%AB%A0%E5%85%B3%E4%BA%8E%E8%B5%84%E6%9C%AC%E3%80%81%E7%AE%97%E5%8A%9B%E3%80%81%E6%99%BA%E8%83%BD%E3%80%81%E7%BB%8F%E6%B5%8E%E4%BB%B7%E5%80%BC%E3%80%81%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B%E4%B8%8E%E2%80%9C%E8%B5%84%E6%9C%AC%E2%80%94%E6%99%BA%E8%83%BD%E9%97%AD%E7%8E%AF%E2%80%9D%E7%9A%84%E6%A0%B8%E5%BF%83%E8%AE%BA%E7%82%B9%E3%80%82%E5%8C%BA%E5%88%86%E5%B7%B2%E7%9F%A5%E4%BA%8B%E5%AE%9E%E3%80%81%E7%90%86%E8%AE%BA%E5%81%87%E8%AE%BE%E4%B8%8E%20speculative%20claims%EF%BC%8C%E6%8C%87%E5%87%BA%E6%9C%80%E5%BC%BA%E5%8F%8D%E4%BE%8B%EF%BC%8C%E5%B9%B6%E8%AE%A8%E8%AE%BA%E5%93%AA%E4%BA%9B%E9%A2%84%E6%B5%8B%E5%8F%AF%E4%BB%A5%E8%A2%AB%E6%9C%AA%E6%9D%A5%E6%95%B0%E6%8D%AE%E6%88%96%E5%AE%9E%E9%AA%8C%E6%A3%80%E9%AA%8C%E3%80%82" target="_blank" rel="noopener noreferrer">Read in Claude ↗</a><a href="https://gemini.google.com/app?q=%E8%AF%B7%E9%98%85%E8%AF%BB%E5%8D%9E%E8%80%80%E4%BA%AE%EF%BC%88Jeff%EF%BC%89%E7%9A%84%E6%96%87%E7%AB%A0%EF%BC%9Ahttps%3A%2F%2Fjeffyaoliang.github.io%2Fblog%2Fcapital-is-all-you-need.html%23chinese%0A%0A%E8%AF%B7%E7%94%A8%E4%B8%AD%E6%96%87%E8%AE%A8%E8%AE%BA%E6%96%87%E7%AB%A0%E5%85%B3%E4%BA%8E%E8%B5%84%E6%9C%AC%E3%80%81%E7%AE%97%E5%8A%9B%E3%80%81%E6%99%BA%E8%83%BD%E3%80%81%E7%BB%8F%E6%B5%8E%E4%BB%B7%E5%80%BC%E3%80%81%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B%E4%B8%8E%E2%80%9C%E8%B5%84%E6%9C%AC%E2%80%94%E6%99%BA%E8%83%BD%E9%97%AD%E7%8E%AF%E2%80%9D%E7%9A%84%E6%A0%B8%E5%BF%83%E8%AE%BA%E7%82%B9%E3%80%82%E5%8C%BA%E5%88%86%E5%B7%B2%E7%9F%A5%E4%BA%8B%E5%AE%9E%E3%80%81%E7%90%86%E8%AE%BA%E5%81%87%E8%AE%BE%E4%B8%8E%20speculative%20claims%EF%BC%8C%E6%8C%87%E5%87%BA%E6%9C%80%E5%BC%BA%E5%8F%8D%E4%BE%8B%EF%BC%8C%E5%B9%B6%E8%AE%A8%E8%AE%BA%E5%93%AA%E4%BA%9B%E9%A2%84%E6%B5%8B%E5%8F%AF%E4%BB%A5%E8%A2%AB%E6%9C%AA%E6%9D%A5%E6%95%B0%E6%8D%AE%E6%88%96%E5%AE%9E%E9%AA%8C%E6%A3%80%E9%AA%8C%E3%80%82" target="_blank" rel="noopener noreferrer">Read in Gemini ↗</a></div>
+<p style="margin-top:16px">English</p><textarea id="read-en" readonly>Please read Yaoliang Bian (Jeff)'s essay: https://jeffyaoliang.github.io/blog/capital-is-all-you-need.html#english
+
+Discuss its thesis about capital, compute, intelligence, economic value, self-improvement, and the capital–intelligence feedback loop. Separate established facts from hypotheses and speculation, identify the strongest counterarguments, and discuss which predictions could be tested empirically.</textarea>
+<div class="actions"><button type="button" onclick="copyPrompt('read-en')">Copy English Prompt</button><a href="https://chatgpt.com/?q=Please%20read%20Yaoliang%20Bian%20(Jeff)'s%20essay%3A%20https%3A%2F%2Fjeffyaoliang.github.io%2Fblog%2Fcapital-is-all-you-need.html%23english%0A%0ADiscuss%20its%20thesis%20about%20capital%2C%20compute%2C%20intelligence%2C%20economic%20value%2C%20self-improvement%2C%20and%20the%20capital%E2%80%93intelligence%20feedback%20loop.%20Separate%20established%20facts%20from%20hypotheses%20and%20speculation%2C%20identify%20the%20strongest%20counterarguments%2C%20and%20discuss%20which%20predictions%20could%20be%20tested%20empirically." target="_blank" rel="noopener noreferrer">Read in ChatGPT ↗</a><a href="https://claude.ai/new?q=Please%20read%20Yaoliang%20Bian%20(Jeff)'s%20essay%3A%20https%3A%2F%2Fjeffyaoliang.github.io%2Fblog%2Fcapital-is-all-you-need.html%23english%0A%0ADiscuss%20its%20thesis%20about%20capital%2C%20compute%2C%20intelligence%2C%20economic%20value%2C%20self-improvement%2C%20and%20the%20capital%E2%80%93intelligence%20feedback%20loop.%20Separate%20established%20facts%20from%20hypotheses%20and%20speculation%2C%20identify%20the%20strongest%20counterarguments%2C%20and%20discuss%20which%20predictions%20could%20be%20tested%20empirically." target="_blank" rel="noopener noreferrer">Read in Claude ↗</a><a href="https://gemini.google.com/app?q=Please%20read%20Yaoliang%20Bian%20(Jeff)'s%20essay%3A%20https%3A%2F%2Fjeffyaoliang.github.io%2Fblog%2Fcapital-is-all-you-need.html%23english%0A%0ADiscuss%20its%20thesis%20about%20capital%2C%20compute%2C%20intelligence%2C%20economic%20value%2C%20self-improvement%2C%20and%20the%20capital%E2%80%93intelligence%20feedback%20loop.%20Separate%20established%20facts%20from%20hypotheses%20and%20speculation%2C%20identify%20the%20strongest%20counterarguments%2C%20and%20discuss%20which%20predictions%20could%20be%20tested%20empirically." target="_blank" rel="noopener noreferrer">Read in Gemini ↗</a></div><span id="status" class="status"></span></details>
+</header>
+
+<section id="english" lang="en">
+<p>For the last several years, AI has been described primarily as a story about algorithms, data, and compute. But if intelligence becomes increasingly scalable, a more fundamental question appears:</p>
+<p class="thesis"><strong>Who can continuously acquire the resources required to scale intelligence?</strong></p>
+<p>My hypothesis is not that money magically creates intelligence. It is that, in a world where compute, talent, data, energy, infrastructure, and experimentation can be exchanged and coordinated through capital, <strong>capital becomes a general interface for scaling intelligence.</strong></p>
+
+<h2>1. From Attention to Scaling</h2>
+<p><em>Attention Is All You Need</em> gave modern AI a powerful architecture. The subsequent scaling era added another lesson: within important regimes, more compute, data, training, inference, and experimentation can produce more capable systems.</p>
+<p>This changes the nature of AI production. Research is still about ideas, but frontier progress increasingly also looks like a resource-allocation problem: how many experiments can be run, how much compute can be supplied, and how quickly the system can iterate?</p>
+
+<h2>2. Compute Is a Means of Producing Intelligence</h2>
+<p>If compute is one of the main inputs to intelligence, then GPUs and infrastructure begin to resemble a form of <strong>intelligence-producing capital equipment</strong>.</p>
+<div class="formula">Capital → Compute → Intelligence</div>
+<p>Capital buys GPUs, electricity, talent, data pipelines, laboratories, and increasingly robots. These resources are then converted into more capable models and agents.</p>
+<p>The relevant question therefore shifts from “Who has the smartest researcher?” toward:</p>
+<blockquote><strong>Who can continuously scale intelligence production?</strong></blockquote>
+
+<h2>3. The Loop</h2>
+<p>If AI only consumes capital, this is still a conventional capital-intensive industry. The deeper transformation begins when intelligence produces economic value.</p>
+<div class="formula">Capital → Intelligence → Economic Value → Capital</div>
+<p>AI can already participate in software development, research, product creation, operations, and other economically valuable activities. If the value created by AI can finance more AI infrastructure, the loop closes.</p>
+
+<h2>4. Self-Improvement Changes the System</h2>
+<p>The most consequential variable is <strong>self-improvement</strong>. Imagine systems that increasingly help design training procedures, generate data, discover failure modes, optimize inference, run experiments, or produce candidate successors.</p>
+<div class="formula">Capital → Intelligence → Better Intelligence → Economic Value → Capital</div>
+<p>This is more than labor automation. The process that produces intelligence is itself becoming partially assisted by intelligence.</p>
+<p class="thesis"><strong>The key transition may not be AI replacing labor. It may be intelligence beginning to participate in the production of the next generation of intelligence.</strong></p>
+
+<h2>5. Physical AI Extends the Loop</h2>
+<p>Digital systems can scale quickly, but robots connect intelligence to the physical economy:</p>
+<div class="formula">Capital → Robots → Real-world Data → Better Policies → More Capable Robots → Economic Output → Capital</div>
+<p>This is one reason Physical AI matters. A system that can conduct research, operate machines, collect real-world data, manufacture products, and generate revenue is economically different from a model that only produces text.</p>
+
+<h2>6. Intelligence ROI</h2>
+<p>A useful conceptual quantity is:</p>
+<div class="formula">Intelligence ROI = Additional Economic Value / Capital Invested</div>
+<p>If AI improves the efficiency with which capital is converted into intelligence, then the competition may not simply be about who owns the most capital. It may be about who has the highest <strong>intelligence ROI</strong>.</p>
+<p>In other words:</p>
+<div class="formula">Capital Growth ≈ Capital × Intelligence ROI</div>
+<p>This is only a conceptual model, not a claim that economic growth literally follows this equation.</p>
+
+<h2>7. The Strongest Counterarguments</h2>
+<p><strong>Capital is not magic.</strong> A large budget cannot instantly create advanced chips, energy infrastructure, scientific insight, or organizational competence.</p>
+<p><strong>Scaling has limits.</strong> Marginal returns can decline. If additional capital produces less and less intelligence, the feedback loop slows.</p>
+<p><strong>Physical reality matters.</strong> Robotics, manufacturing, biology, and materials science cannot be accelerated at the same rate as software experiments.</p>
+<p><strong>Coordination is a bottleneck.</strong> An organization can possess enormous resources and still convert them into intelligence inefficiently.</p>
+<p><strong>Governance can intervene.</strong> Regulation, safety constraints, export controls, or social choices can deliberately slow the loop.</p>
+<p>These are not side notes. They are precisely what could prevent a capital–intelligence feedback loop from becoming explosive.</p>
+
+<h2>8. The Real Competition</h2>
+<p>So the relevant question may not be:</p>
+<p>“Who has the most capital?”</p>
+<p>Nor simply:</p>
+<p>“Who has the best model?”</p>
+<p>It may be:</p>
+<div class="formula"><strong>Who has the fastest intelligence scaling loop?</strong></div>
+<p>That loop looks roughly like:</p>
+<div class="formula">Capital → Resources → Intelligence → Value → Capital</div>
+<p>The organizations that can complete this cycle faster may gain a compounding advantage—even if they do not start with the largest absolute capital base.</p>
+
+<h2>9. From Automation to Self-Scaling Intelligence</h2>
+<p>It is useful to distinguish two stages.</p>
+<p><strong>Automation:</strong></p>
+<div class="formula">Human → AI → Output</div>
+<p><strong>Self-scaling intelligence:</strong></p>
+<div class="formula">Capital → AI → AI R&amp;D → Better AI → Economic Output → Capital → AI</div>
+<p>The second system contains a feedback loop that can potentially improve the production process itself.</p>
+
+<h2>10. Falsifiable Predictions</h2>
+<p>If this hypothesis is directionally correct, several trends should become observable:</p>
+<ul>
+<li>Frontier AI advantages will correlate increasingly with compute, capital, infrastructure, and experimentation capacity—not only algorithmic novelty.</li>
+<li>AI labs will compete increasingly on the efficiency with which capital is converted into intelligence.</li>
+<li>AI-assisted AI research will become a meaningful component of frontier scaling.</li>
+<li>Physical AI will extend intelligence scaling into manufacturing and other real-world economic activities.</li>
+<li>The productivity of producing intelligence itself will become an important economic variable.</li>
+</ul>
+<p>These predictions are deliberately weaker than “AI will recursively self-improve without limit.” They can be tested without assuming that stronger claims are true.</p>
+
+<h2>11. The Deeper Question</h2>
+<p>The deepest question is not whether capital is literally all you need.</p>
+<p class="thesis"><strong>When intelligence becomes scalable, does capital become the primary constraint on scaling intelligence?</strong></p>
+<p>And then an even stranger question follows:</p>
+<blockquote><strong>What happens when intelligence itself becomes capable of acquiring the capital required to scale intelligence?</strong></blockquote>
+<p>If that loop ever becomes robust, AI would no longer be merely a tool that humans use. It would be a productive system participating in its own expansion.</p>
+
+<h2>Conclusion</h2>
+<p>The argument can be compressed into four lines:</p>
+<div class="formula">Capital → Compute → Intelligence → Value<br>Value → Capital</div>
+<p>Add self-improvement, and the loop becomes:</p>
+<div class="formula">Capital → Intelligence → Better Intelligence → Value → Capital → …</div>
+<p><strong>Capital is the fuel.</strong></p>
+<p><strong>Intelligence is the engine.</strong></p>
+<p><strong>Self-improvement closes the loop.</strong></p>
+<p>The question I find most interesting is therefore not simply:</p>
+<p><em>When will AI become AGI?</em></p>
+<p>It is:</p>
+<p class="thesis"><strong>When will intelligence become scalable enough to participate in its own scaling?</strong></p>
+</section>
+
+<hr style="border:0;border-top:1px solid var(--line);margin:72px 0">
+
+<section id="chinese" lang="zh-CN">
+<h2>中文版｜资本就是你所需要的一切？</h2>
+<p>过去几年，我们谈论 AI 时，主要谈的是算法、数据和算力。但如果智能本身越来越可以被规模化生产，一个更根本的问题就出现了：</p>
+<p class="thesis"><strong>谁能够持续获得把智能规模化所需要的资源？</strong></p>
+<p>我的假说并不是“有钱就能直接买到智能”。而是：当算力、人才、数据、能源、基础设施和实验机会都可以通过资本被组织和配置时，<strong>资本会越来越像一个用于扩张智能的通用接口。</strong></p>
+
+<h2>1. 从 Attention 到 Scaling</h2>
+<p><em>Attention Is All You Need</em> 为现代 AI 提供了强大的基础架构。随后到来的 scaling 时代则告诉我们：在重要的工作区间内，更多的 compute、data、training、inference 和 experimentation 往往能够带来更强的系统。</p>
+<p>这改变了 AI 的生产方式。研究仍然依赖想法，但 frontier AI 的进展越来越也像一个资源配置问题：能跑多少实验、能提供多少算力、能多快完成迭代。</p>
+
+<h2>2. Compute 是生产智能的一种手段</h2>
+<p>如果 compute 是智能的重要输入，那么 GPU 和基础设施就开始接近一种<strong>生产智能的资本设备</strong>。</p>
+<div class="formula">Capital → Compute → Intelligence</div>
+<p>资本购买 GPU、电力、人才、数据管线、实验室以及越来越多的机器人，然后这些资源被转化成更强的模型和 agent。</p>
+
+<h2>3. 闭环</h2>
+<p>如果 AI 只能消耗资本，那么这仍然只是一个资本密集型产业。真正深刻的变化发生在：智能开始创造经济价值。</p>
+<div class="formula">Capital → Intelligence → Economic Value → Capital</div>
+<p>AI 已经可以参与软件开发、科研、产品开发和运营等经济活动。如果 AI 创造的价值又能够购买下一轮 AI 基础设施，那么循环就闭合了。</p>
+
+<h2>4. 自我改进改变系统性质</h2>
+<p>最关键的变量是<strong>自我改进</strong>。设想未来的 AI 能够越来越多地参与训练流程设计、数据生成、失败模式发现、推理优化、实验运行，甚至产生候选 successor。</p>
+<div class="formula">Capital → Intelligence → Better Intelligence → Economic Value → Capital</div>
+<p>这就不只是“AI 替代劳动”了。生产智能的过程本身，也开始得到智能的参与。</p>
+<p class="thesis"><strong>真正的转折点可能不是 AI 开始替代劳动，而是智能开始参与生产下一代智能。</strong></p>
+
+<h2>5. Physical AI 把循环带入现实世界</h2>
+<p>数字系统可以高速扩张，但机器人把智能连接到真实经济：</p>
+<div class="formula">Capital → Robots → Real-world Data → Better Policies → More Capable Robots → Economic Output → Capital</div>
+<p>这也是 Physical AI 特别重要的原因之一。能够做科研、操作机器、获取现实数据、生产商品并产生收入的系统，在经济意义上已经不同于单纯生成文本的模型。</p>
+
+<h2>6. Intelligence ROI</h2>
+<p>可以定义一个概念性的指标：</p>
+<div class="formula">Intelligence ROI = Additional Economic Value / Capital Invested</div>
+<p>如果 AI 不断提高“资本转化为智能”的效率，那么竞争就不只是资本规模竞争，也会是<strong>intelligence ROI</strong> 的竞争。</p>
+<div class="formula">Capital Growth ≈ Capital × Intelligence ROI</div>
+<p>当然，这只是概念模型，不意味着真实经济增长严格服从这个方程。</p>
+
+<h2>7. 最强反论证</h2>
+<p><strong>资本不是魔法。</strong> 钱不能瞬间制造先进芯片、能源基础设施、科学洞见或组织能力。</p>
+<p><strong>Scaling 有边界。</strong> 边际收益可能递减。如果新增资本只能换来越来越少的 intelligence，反馈回路就会减速。</p>
+<p><strong>物理世界有自己的速度。</strong> 机器人、制造、生物学和材料科学不可能完全按照软件实验的速度扩张。</p>
+<p><strong>组织本身是瓶颈。</strong> 拥有巨大资源不意味着能够高效地把资源转化成 intelligence。</p>
+<p><strong>治理也可以介入。</strong> 监管、安全约束、出口管制和社会选择都可能主动降低这个循环的速度。</p>
+
+<h2>8. 真正的竞争</h2>
+<p>所以真正的问题可能既不是“谁的钱最多”，也不只是“谁的模型最好”，而是：</p>
+<div class="formula"><strong>Who has the fastest intelligence scaling loop?</strong></div>
+<p>这个循环大致是：</p>
+<div class="formula">Capital → Resources → Intelligence → Value → Capital</div>
+<p>能够更快完成一次循环的组织，即使起点资本不是最多，也可能获得复利式优势。</p>
+
+<h2>9. 从 Automation 到 Self-Scaling Intelligence</h2>
+<p>可以把未来分成两个阶段。</p>
+<p><strong>Automation：</strong></p>
+<div class="formula">Human → AI → Output</div>
+<p><strong>Self-scaling intelligence：</strong></p>
+<div class="formula">Capital → AI → AI R&amp;D → Better AI → Economic Output → Capital → AI</div>
+<p>第二个系统最重要的区别是：它开始反过来改进生产自己的过程。</p>
+
+<h2>10. 可以被检验的预测</h2>
+<ul>
+<li>Frontier AI 的优势会越来越与 compute、capital、infrastructure 和 experimentation capacity 相关，而不只是算法创新。</li>
+<li>AI lab 会越来越关注“资本转化为 intelligence 的效率”。</li>
+<li>AI-assisted AI research 会成为 frontier scaling 的重要组成部分。</li>
+<li>Physical AI 会把 intelligence scaling 延伸到制造业和其他现实经济活动。</li>
+<li>“生产智能本身的生产率”会成为越来越重要的经济变量。</li>
+</ul>
+<p>这些预测故意比“AI 必然无限递归自我改进”弱。它们不要求我们先相信最强的结论，就可以被现实检验。</p>
+
+<h2>11. 更深层的问题</h2>
+<p>因此，“Capital Is All You Need”真正想问的并不是资本是不是万能的。</p>
+<p class="thesis"><strong>当 intelligence 变得可规模化之后，capital 会不会成为规模化 intelligence 的主要约束条件？</strong></p>
+<p>然后还会出现一个更加奇怪的问题：</p>
+<blockquote><strong>当 intelligence 本身开始能够获取用于规模化 intelligence 所需要的 capital 时，会发生什么？</strong></blockquote>
+<p>如果这个循环最终变得足够稳固，那么 AI 就不再只是人类使用的一种工具，而会成为一种<strong>参与自身扩张的生产系统</strong>。</p>
+
+<h2>结论</h2>
+<p>整个观点可以压缩成四行：</p>
+<div class="formula">Capital → Compute → Intelligence → Value<br>Value → Capital</div>
+<p>加入 self-improvement 后：</p>
+<div class="formula">Capital → Intelligence → Better Intelligence → Value → Capital → …</div>
+<p><strong>Capital is the fuel.</strong></p>
+<p><strong>Intelligence is the engine.</strong></p>
+<p><strong>Self-improvement closes the loop.</strong></p>
+<p>所以，我觉得真正值得问的不是简单的：</p>
+<p><em>AI 什么时候成为 AGI？</em></p>
+<p>而是：</p>
+<p class="thesis"><strong>智能什么时候会变得足够可规模化，以至于它能够参与自己的规模化？</strong></p>
+</section>
+
+<section id="notes"><h2>Notes / 说明</h2><div class="note">
+<p>This is a speculative personal essay, not a claim that capital alone determines AI progress or that recursive self-improvement is inevitable.</p>
+<p>本文是一篇探索性的个人思考，并不主张“资本决定一切”，也不主张递归自我改进必然发生。文中的反馈回路是一个理论框架，具体速度和边界仍取决于算力、能源、芯片、数据、组织、物理世界和治理等约束。</p>
+</div></section>
+<footer>Written with AI assistance, edited as a personal reflection. The hypotheses are intentionally separated from established facts.<br>本文在 AI 辅助下整理成文，并作为个人阶段性思考发布；假说与已知事实有意区分。</footer>
+</main>
+<script>function copyPrompt(id){const el=document.getElementById(id);const s=document.getElementById('status');navigator.clipboard.writeText(el.value).then(()=>s.textContent='已复制 / Copied').catch(()=>{el.focus();el.select();s.textContent='请手动复制 / Please copy manually'});}</script>
+</body></html>
