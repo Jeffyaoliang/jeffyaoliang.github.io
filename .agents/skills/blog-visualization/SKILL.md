@@ -1,0 +1,53 @@
+---
+name: blog-visualization
+description: Design, implement, and audit explanatory visuals for bilingual AI research essays and personal blogs. Use when writing or revising a blog, adding diagrams, plotting evidence, or building interactive explanations.
+---
+
+# Blog visualization skill
+
+## Purpose
+Optimize reader understanding, not figure count or decoration. Preserve the author's voice and claims. Use the existing site typography and layout. Figures must add explanatory value.
+
+## Reference library
+Study the relevant original article before drawing; extract principles, not copyrighted artwork.
+- Distill: https://distill.pub/ ; The Building Blocks of Interpretability: https://distill.pub/2018/building-blocks/ — progressive explanation, interaction, consistent visual encodings.
+- Chris Olah: https://colah.github.io/ ; Understanding LSTM Networks: https://colah.github.io/posts/2015-08-Understanding-LSTMs/ — step-by-step visual reasoning.
+- Andrej Karpathy: https://karpathy.github.io/ ; https://karpathy.github.io/2015/05/21/rnn-effectiveness/ — concrete examples, code, evidence.
+- Jay Alammar: https://jalammar.github.io/illustrated-transformer/ — decomposition and semantic color.
+- Bret Victor: https://worrydream.com/ExplorableExplanations/ — exploration and interaction.
+- AI 2027: https://ai-2027.com/ — scenario timelines and conditional futures.
+- Anthropic Research: https://www.anthropic.com/research — mechanisms and evidence.
+- Pending identification: AnswerBuild (user's recollection; do not guess a URL).
+
+## Upstream tools (reference only; not installed or executed)
+- https://github.com/google-research/papervizagent — retrieval, planning, styling, visualization, critique.
+- https://github.com/javidmardanov/paper-banana-skill — community skill implementation; inspect license and dependencies before using.
+- https://github.com/Panda-dda/Scientific-Visualization — reproducible scientific plots.
+- https://github.com/K-Dense-AI/scientific-agent-skills — scientific visualization workflows.
+- https://github.com/observablehq/plot — declarative web data visualization.
+- https://github.com/openai/plugins/tree/main/plugins/build-web-data-visualization — web visualization engineering guidance.
+
+## Workflow
+1. Identify the specific reader question and supported claim; classify the visual as evidence, conceptual mechanism, scenario, illustration, or interactive explanation.
+2. Retrieve 2–3 relevant examples from the reference library. Record their URLs and the principles worth adapting. Do not copy figures without appropriate permission.
+3. Plan at least two visual encodings when the choice is consequential. Prefer the simplest accurate one.
+4. Use inline SVG/HTML for editable conceptual diagrams, Matplotlib or Observable Plot for real data, and HTML/JS for meaningful interactions. Use image generation for editorial illustrations only when appropriate.
+5. Render and inspect at desktop and mobile widths (e.g. 850px and 375px). Check labels, collisions, clipping, contrast, reading order, and zoom. Revise before publishing. If rendering cannot be inspected, say so.
+6. Keep English and Chinese figures semantically equivalent, not necessarily identical in text placement. Use unique SVG IDs, accessible titles and captions, responsive sizing, and keyboard controls for interaction.
+7. Cite primary sources inline at first mention (linked full title), and in References & Further Reading. Label hypothetical curves and scenarios explicitly; never invent observations or encode a speculative quantity as measured data.
+8. Verify the actual deployed page and links separately from the Git commit. Do not claim deployed or visually tested if only source was checked.
+
+## Visual language
+- Editorial, restrained, spacious; reuse the existing blog's warm paper background and readable typography.
+- Capability: muted blue; safety/control: teal; power/distribution: ochre; danger: muted rust; secondary: slate. Use text or shape as well as color.
+- Keep labels short, direct, and large enough on phones; avoid decorative boxes and arbitrary arrows.
+- One figure, one main question. Use small multiples for comparison, timelines for sequence, directed graphs for mechanisms, matrices for independent dimensions, and real charts for measured values.
+- Avoid misleading Venn diagrams, false precision, invented rankings and unsupported causal claims.
+- No mandatory figure quota. Place figures where they help the reader; captions must be understandable independently.
+- Provide static fallbacks for interactive content; no unnecessary remote dependencies.
+
+## Review rubric (0–2 each)
+Semantic fidelity; visual encoding; explanatory gain; typography/layout; accessibility/mobile; source/provenance. Any factual distortion or misleading data encoding is a blocking failure regardless of score. Inspect actual output, not just source. Record unverified checks.
+
+## Publishing
+Keep existing content unchanged unless asked. Check references and bilingual parity. Preserve a readable article without figures. Commit only intended files and verify the deployment if possible. 
