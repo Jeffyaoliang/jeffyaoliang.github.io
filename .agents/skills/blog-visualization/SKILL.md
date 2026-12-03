@@ -64,3 +64,15 @@ Clarity is a minimum requirement, not the aesthetic target. A published figure s
 - Two-pass critique: first verify semantic structure and evidence; then independently critique rhythm, balance, typography, spacing and aesthetic coherence. Compare with relevant Distill, Chris Olah, Karpathy and other reference articles instead of using their names as a proxy for quality. Render, inspect, revise.
 - Aesthetic rubric (0–2 each): hierarchy, balance/negative space, typography, color harmony, distinctive editorial composition. Record separately from the semantic rubric; reject factual errors regardless of aesthetic score. Subjective review, not an empirically calibrated metric.
 - Initial implementation example: blog/living-in-the-shadow-of-agi.html, Figure 3, A Future Worth Having. Three colored paths converge on a shared aspiration. This is a design candidate, not a certified visual benchmark. Do not blindly reuse its composition for other concepts.
+
+## Author-calibrated visual preferences — 2026-12-04
+The author reviewed eight example families and tentatively preferred example 02 (Distill Feature Visualization) and example 08 (AI 2027 forecasts). Search thumbnails were too low-resolution for confident fine-grained aesthetic judgment. Other examples were not endorsed, but are not necessarily rejected. The author's earlier feedback on our simple box-and-arrow figures, Venn diagram, and editorial convergence redesign was that they were clear but not particularly beautiful. Do not treat those figures as positive aesthetic benchmarks.
+
+### Primary calibration references
+- https://distill.pub/2017/feature-visualization/ — actual feature images, progressive explanation, meaningful visual encodings.
+- https://distill.pub/2019/activation-atlas/ — exploratory maps, rich but organized information.
+- https://ai-2027.com/ — integrated narrative and scenario visuals.
+- https://ai-2027.com/research/takeoff-forecast/ — uncertainty and milestone distributions.
+- https://ai-2027.com/research/compute-forecast/ — quantitative resource and training narratives.
+
+Inspect original pages, full-resolution assets, and interactive behavior where available rather than judging low-resolution search thumbnails. Record specific figure-level references. These references indicate a tentative preference for substantive scientific visual storytelling, not a mandate to imitate their colors or invent quantitative data. For a new figure, develop genuinely distinct compositions or encodings, render them at actual article width, and solicit author preference before propagating a new visual style across the site. Keep the previous figures until an approved replacement exists. Do not add visual complexity merely to appear sophisticated.
