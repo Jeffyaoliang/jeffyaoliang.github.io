@@ -76,3 +76,25 @@ The author reviewed eight example families and tentatively preferred example 02 
 - https://ai-2027.com/research/compute-forecast/ — quantitative resource and training narratives.
 
 Inspect original pages, full-resolution assets, and interactive behavior where available rather than judging low-resolution search thumbnails. Record specific figure-level references. These references indicate a tentative preference for substantive scientific visual storytelling, not a mandate to imitate their colors or invent quantitative data. For a new figure, develop genuinely distinct compositions or encodings, render them at actual article width, and solicit author preference before propagating a new visual style across the site. Keep the previous figures until an approved replacement exists. Do not add visual complexity merely to appear sophisticated.
+
+## Figure necessity and anti-redundancy gate (v1.1)
+Before making any figure, identify its exact prose anchor, reader question, and incremental information. Ask: if deleted, what would the reader lose? A visual must add evidence, expose structure or a relationship difficult to express in prose, enable a meaningful comparison, or let the reader explore a defensible assumption. If it only repeats prose, delete it or use typography. No mandatory hero, figure quota, decorative charts, or generic summary cards. Aesthetic appeal alone is not a reason to add a scientific figure. Editorial illustration is a separate optional category and needs explicit author approval.
+- Decide placement before drawing. Introduce the question in prose, embed the figure at its explanatory moment, then interpret the result without repeating its labels. Use live inline HTML/SVG/Canvas or an accessible figure asset; screenshots are QA artifacts, not the publication format.
+- Interaction must have a reader question, meaningful action, visible answer and a complete static fallback. Avoid arbitrary sliders, ungrounded numerical scales and thresholds. Clearly distinguish thought experiments from estimates.
+- Author feedback: four generated science-fiction illustrations (glowing AI faces, cities, neural meshes, ornamental charts) were rejected as too visibly AIGC. Prefer code-driven, source-grounded visuals. Do not substitute decorative information density for evidence. Previous figures are not approved aesthetic references.
+- Before publishing: audit full article for repetition, render desktop/mobile, verify visual labels and sources, and ask for approval of new visual directions. A figure can fail even if technically correct and attractive.
+
+## External authoring systems and implementation references (2026-12-04)
+Review relevant upstream source and license before adopting; links below are research references, not installed dependencies. Do not execute remote installation scripts automatically.
+- Distill official authoring guide: https://distill.pub/guide/ — figures, citations, layout, interactive web components.
+- Distill official starter: https://github.com/distillpub/post--example — Svelte, SVG and article framework; adapt rather than migrate the existing site.
+- https://github.com/analyticalmonk/explain-this — MIT; staged interactive explainer creation and fact-checking, self-contained HTML; inspect linked real examples and evaluation suite.
+- https://github.com/geo-mena/distill — community Claude plugin claiming a figure/DOM audit; promising reusable primitives, not an independent quality certification; evaluate English-only constraints before bilingual use.
+- https://github.com/Innei/SKILL/blob/main/skills/automation/session-to-skill-and-blog/SKILL.md — deletion test, escalation ladder, editorial policies and anti-slop pass.
+- https://github.com/spiermar/skills — modular technical blog research, outline, visuals, editorial and packaging skills.
+- https://github.com/markdown-viewer/skills — example-driven diagram/rendering pipeline, useful for comparing actual outputs.
+- https://github.com/getsentry/skills/blob/main/skills/blog-writing-guide/SKILL.md — technical writing, evidence and author voice.
+- https://github.com/tuananhbui89/skills — research writing and approval-gated review inspired by Lilian Weng.
+- https://github.com/joshuadavidthomas/agent-skills/blob/main/html-artifacts/SKILL.md — meaningful interaction, static fallback, anti-decoration and browser validation.
+- https://github.com/VectorInstitute/aieng-template-blog — Distill-based interactive blog starter.
+For each new article, use the smallest relevant subset; do not concatenate all upstream skills or blindly mimic another author's voice. Compare actual rendered examples, then extract rules that address observed failures. The current blog's inline primary-source links, bilingual parity, author approval and GitHub Pages verification requirements take precedence.
