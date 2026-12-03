@@ -51,3 +51,16 @@ Semantic fidelity; visual encoding; explanatory gain; typography/layout; accessi
 
 ## Publishing
 Keep existing content unchanged unless asked. Check references and bilingual parity. Preserve a readable article without figures. Commit only intended files and verify the deployment if possible. 
+
+## Editorial design standard v1.0
+Clarity is a minimum requirement, not the aesthetic target. A published figure should feel like part of a thoughtfully edited essay, not a default presentation slide.
+
+- Composition: use an intentional focal point, a stable grid, generous negative space, and a clear reading path. Prefer open compositions to enclosing every label in a box. Choose a meaningful metaphor or visual encoding before adding decorative elements.
+- Typography: use the site's serif family for editorial display titles and system sans-serif for labels, annotations, and captions. Keep hierarchy restrained (usually three levels). Use a comfortable body-size caption and avoid all-caps for long text. Ensure Chinese characters have appropriate fallbacks.
+- Palette: warm ivory #f8f6ef, dark ink #182c35, muted slate #5b6e73, hairline #d9d7cc, intelligence blue #536e9b, safety teal #287a73, agency ochre #a27b42. Avoid gradients, heavy shadows, thick outlines, and indiscriminate pastel cards. Color carries meaning only where appropriate.
+- Geometry: use fine rules, consistent alignment, restrained curves and purposeful shapes. Do not encode a relationship with a Venn diagram unless a genuine set intersection is meant. Do not imply measurement with arbitrary areas or distances.
+- Figure framing: a quiet figure number, a short independently comprehensible title, a concise external caption. Avoid redundant titles or headings. A screenshot should retain enough context to stand on its own.
+- Responsive behavior: test at actual article width and at 375px; choose shorter labels or a stacked mobile composition if necessary. Never assume SVG scaling alone guarantees legibility. Use accessible titles, non-color cues, and no external font dependency.
+- Two-pass critique: first verify semantic structure and evidence; then independently critique rhythm, balance, typography, spacing and aesthetic coherence. Compare with relevant Distill, Chris Olah, Karpathy and other reference articles instead of using their names as a proxy for quality. Render, inspect, revise.
+- Aesthetic rubric (0–2 each): hierarchy, balance/negative space, typography, color harmony, distinctive editorial composition. Record separately from the semantic rubric; reject factual errors regardless of aesthetic score. Subjective review, not an empirically calibrated metric.
+- Initial implementation example: blog/living-in-the-shadow-of-agi.html, Figure 3, A Future Worth Having. Three colored paths converge on a shared aspiration. This is a design candidate, not a certified visual benchmark. Do not blindly reuse its composition for other concepts.
