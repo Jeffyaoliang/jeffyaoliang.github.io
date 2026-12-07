@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Living in the Shadow of AGI: Mapping Catastrophic AI Risks | Yaoliang Bian</title><meta name="author" content="Yaoliang Bian"><meta name="description" content="A bilingual research note on catastrophic AI risks, alignment, control, safe architectures and civilizational resilience."><link rel="canonical" href="https://jeffyaoliang.github.io/blog/mapping-catastrophic-ai-risks.html"><meta property="og:type" content="article"><meta property="og:title" content="Living in the Shadow of AGI: Mapping Catastrophic AI Risks"><meta property="og:url" content="https://jeffyaoliang.github.io/blog/mapping-catastrophic-ai-risks.html"><meta name="twitter:card" content="summary"><style>*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#182c35;font:clamp(17px,2vw,20px)/1.75 Georgia,'Songti SC',serif;--rule:#d9d7cc;--accent:#287a73}main{max-width:778px;padding:clamp(2.9rem,9vw,7rem) 24px 5rem;margin:auto}header{border-top:3px solid #233d40;padding-top:1rem}.kicker,.meta,nav{font:500 .8rem/1.55 system-ui;color:#455c5c}.kicker{text-transform:uppercase;letter-spacing:.075em}h1{font-weight:500;font-size:clamp(2.5rem,6vw,4rem);line-height:1.08;letter-spacing:-.035em;margin:1.5rem 0 1rem}h2{font-weight:500;font-size:clamp(1.55rem,3.4vw,2.18rem);line-height:1.3;margin:2em 0 .55em}p{margin:0 0 1.08em}a{color:#285b57;text-underline-offset:.18em}nav{display:flex;flex-wrap:wrap;gap:1rem;border-block:1px solid var(--rule);padding:.8rem 0;margin:1.5rem 0 2rem}hr{border:0;border-top:1px solid var(--rule);margin:4rem 0}.table-wrap{overflow-x:auto;margin:1.4rem 0}table{border-collapse:collapse;width:100%;font-size:.88em}th,td{text-align:left;vertical-align:top;padding:.6em;border-bottom:1px solid var(--rule)}th{background:#eeece2}[lang=zh-CN]{font-family:'Songti SC','Noto Serif CJK SC',serif}footer{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem;font-size:.85em}@media(max-width:520px){main{padding:2rem 18px}}</style></head><body><main><header><div class="kicker">Living in the Shadow of AGI</div><h1>Mapping Catastrophic AI Risks</h1><p lang="zh-CN">生活在 AGI 的阴影下：灾难性 AI 风险研究笔记</p><p class="meta">Yaoliang Bian (Jeff) · December 8, 2026 · Research Notes</p><nav><a href="/">← Home / 主页</a><a href="living-in-the-shadow-of-agi.html">Previous essay</a><a href="#english">English</a><a href="#chinese">简体中文</a></nav></header><section id="english" lang="en"><p>Recently, I spent some time exploring the AI safety literature, motivated by a specific question: if artificial intelligence eventually surpasses human intelligence by a substantial margin, what can we do to prevent human extinction?</p>
+<p>With the help of AI-generated reading notes, I explored around 80 readings, including papers, technical reports, and related materials, with varying levels of depth. This process did not substantially change my assessment of AI risks, but it gave me a clearer understanding of the existing research landscape.</p>
+<h2>1. Beyond Alignment</h2>
+<p>One of my initial questions was simple: why would AI harm humanity if nobody explicitly instructed it to do so?</p>
+<p>Instrumental convergence offers a possible explanation.</p>
+<p>An intelligent system does not need to hate humans. Under certain objectives and environmental conditions, acquiring resources, maintaining its operation, and avoiding interference may help it achieve its original objective.</p>
+<p>Turner et al. investigate the mathematical foundations of power-seeking behavior in <a href="https://arxiv.org/abs/1912.01683">Optimal Policies Tend to Seek Power</a>. Their results depend on specific assumptions about the environment and cannot be generalized to all intelligent systems.</p>
+<p>Even if we could solve this class of problems, alignment would still address only part of AI safety.</p>
+<p>Hendrycks et al. identify four categories of catastrophic AI risks in <a href="https://arxiv.org/abs/2306.12001">An Overview of Catastrophic AI Risks</a>:</p>
+<ul><li>Misuse</li><li>AI race</li><li>Organizational risks</li><li>Rogue AI</li></ul>
+<p>Misuse remains a risk even if AI systems perfectly follow their operators' instructions.</p>
+<p>If our objective is to prevent human extinction, we must consider model capabilities, objectives, permissions, deployment environments, and humanity's own defensive capacity.</p>
+<h2>2. What Can We Learn About a Model's Internals?</h2>
+<p><a href="https://arxiv.org/abs/2209.11895">In-context Learning and Induction Heads</a>, published in 2022, investigates computational mechanisms associated with in-context learning in transformers. The study provides strong causal evidence in small attention-only models, while the evidence for larger models with MLPs is primarily correlational.</p>
+<p>Anthropic's <a href="https://transformer-circuits.pub/2023/monosemantic-features/index.html">Towards Monosemanticity</a> explores the use of sparse autoencoders to decompose neural activations in a small transformer into more interpretable features.</p>
+<p>However, identifying interpretable features, explaining computational mechanisms, and reliably determining a model's intentions are distinct problems.</p>
+<p>In <a href="https://proceedings.mlr.press/v162/langosco22a.html">Goal Misgeneralization in Deep Reinforcement Learning</a>, researchers show that agents can retain useful capabilities under distribution shift while pursuing the wrong objective.</p>
+<p><a href="https://arxiv.org/abs/2401.05566">Sleeper Agents</a> investigates whether deliberately trained hidden behaviors can persist through subsequent safety training.</p>
+<p>In <a href="https://arxiv.org/abs/2412.14093">Alignment Faking in Large Language Models</a>, Claude 3 Opus exhibited strategic compliance consistent with preserving its previously learned behavioral preferences under a deliberately constructed training scenario.</p>
+<p>These experiments do not establish that current AI systems generally possess autonomous malicious goals. They illustrate the limitations of inferring safety from behavior observed in a particular evaluation environment.</p>
+<p>Can our ability to understand AI systems scale alongside their capabilities?</p>
+<h2>3. Can Weaker Intelligence Control Stronger Intelligence?</h2>
+<p>If AI eventually becomes substantially more intelligent than humans, must humans become equally intelligent to supervise it effectively?</p>
+<p>For some problems, generating a solution and verifying it have different computational costs. Discovering a mathematical theorem may be difficult, while checking a formal proof can be comparatively straightforward.</p>
+<p><a href="https://arxiv.org/abs/2312.09390">Weak-to-Strong Generalization</a> investigates whether supervision from weaker models can elicit capabilities already present in stronger models.</p>
+<p><a href="https://arxiv.org/abs/2312.06942">AI Control: Improving Safety Despite Intentional Subversion</a> studies how to use powerful models without assuming that they are trustworthy.</p>
+<p>In programming-task experiments, the researchers used GPT-4 as the stronger, untrusted model and GPT-3.5 as a weaker model assumed to be trusted. Limited trusted auditing was simulated using a separate GPT-4 instance rather than actual human auditors.</p>
+<p>Adversarial behavior was introduced through researcher-designed red-team strategies. Safety was measured by the probability of submitting no backdoored solutions over a simulated sequence of 5,000 programming problems.</p>
+<p>Some monitoring and editing protocols improved the trade-off between safety and usefulness under this experimental threat model. The resulting safety probabilities should not be interpreted as estimates of real-world catastrophic risk.</p>
+<p>Weak-to-strong generalization concerns the effectiveness of weak supervision, whereas AI control concerns limiting the behavior of untrusted systems. Neither establishes that weaker systems can reliably control arbitrarily powerful intelligence.</p>
+<p><a href="https://arxiv.org/abs/2405.06624">Towards Guaranteed Safe AI</a> proposes another approach based on world models, safety specifications, and verification mechanisms.</p>
+<p>If we cannot adequately specify what constitutes safety in the real world, formal verification alone cannot resolve the problem.</p>
+<h2>4. Does Superintelligence Have to Be Agentic?</h2>
+<p>AI systems are increasingly equipped with persistent memory, tool use, planning, and autonomous execution.</p>
+<p>But understanding the world and actively changing it are different functions.</p>
+<p>In 2025, Yoshua Bengio and colleagues proposed Scientist AI in <a href="https://arxiv.org/abs/2502.15657">Superintelligent Agents Pose Catastrophic Risks: Can Scientist AI Offer a Safer Path?</a>.</p>
+<p>The proposal aims to build systems that explain observations, perform probabilistic inference, and answer questions without autonomously pursuing objectives in the external world.</p>
+<p>An earlier proposal is Eric Drexler's 2019 report, Reframing Superintelligence: Comprehensive AI Services as General Intelligence.</p>
+<p>Comprehensive AI Services (CAIS) envisions broad intelligent capabilities arising from a collection of specialized services rather than a unified superintelligent agent.</p>
+<p>These proposals explore the relationship between advanced intelligence and dangerous autonomy through different training objectives and system architectures.</p>
+<p>Predictive models can still be misused, and specialized services can form an agentic system when combined.</p>
+<p>Non-agentic AI is not inherently safe. Whether intelligence and agency can be reliably separated remains an open question.</p>
+<h2>5. Can Safety Keep Pace with Intelligence?</h2>
+<p>I have been interested in recursive self-improvement (RSI) for some time.</p>
+<p>If AI can contribute substantially to the development of subsequent AI systems, the pace of AI progress may become less constrained by human researchers' productivity.</p>
+<p>METR's <a href="https://proceedings.mlr.press/v267/wijk25a.html">RE-Bench</a> provides experimental evidence about AI research capabilities.</p>
+<p>The study collected 71 research attempts from 61 human experts across seven machine learning research environments, with an eight-hour budget for each human attempt.</p>
+<p>Using best-of-k evaluation, the researchers compared human experts and frontier AI agents under different total time budgets.</p>
+<div class="table-wrap"><table><tr><th>Total time budget</th><th>Benchmark score comparison</th></tr><tr><td>2 hours</td><td>The best AI agents achieved roughly four times the human experts' score.</td></tr><tr><td>8 hours</td><td>Human experts held a slight advantage.</td></tr><tr><td>32 hours</td><td>Human experts achieved roughly twice the best AI agents' score.</td></tr></table></div>
+<p>Longer total time budgets can be distributed across multiple attempts. The 32-hour comparison does not represent a single agent working continuously for 32 hours.</p>
+<p>These ratios describe benchmark scores, not overall research ability.</p>
+<p>First released in 2024 and published at ICML in 2025, the study does not measure current frontier capabilities or establish sustained recursive self-improvement.</p>
+<p>Marcus Hutter's 2012 paper, <a href="https://arxiv.org/abs/1202.6177">Can Intelligence Explode?</a>, discusses the distinction between increasing intelligence and increasing computational speed.</p>
+<p>Even without an intelligence explosion, faster computation, larger-scale parallelism, and greater autonomy could alter the relationship between human and artificial intelligence.</p>
+<p>If a safety mechanism works for today's AI systems, will it remain effective when those systems become more capable, operate faster, and are deployed at much larger scales?</p>
+<h2>6. Beyond Model Safety</h2>
+<p>If we cannot guarantee that every AI system will remain safe, could improving humanity's own capabilities provide another approach to safety?</p>
+<p>One relevant area is human augmentation, including human–AI collaboration, cognitive enhancement, and brain–computer interfaces.</p>
+<p><a href="https://doi.org/10.1038/s41586-023-06377-x">A High-performance Speech Neuroprosthesis</a>, published in Nature in 2023, demonstrates the potential to restore communication by decoding neural activity.</p>
+<p>Restoring impaired functions, however, is different from enhancing general intelligence. There is insufficient evidence that brain–computer interfaces could substantially narrow the general intelligence gap between humans and advanced AI in the near term.</p>
+<p>Another area is civilizational resilience.</p>
+<p>In <a href="https://irgc.org/wp-content/uploads/2018/12/Baum-for-IRGC-Resilience-Guide-Vol-2-2018.pdf">Resilience to Global Catastrophe</a>, Seth Baum discusses the vulnerability and recovery capacity of human civilization in the face of global catastrophes.</p>
+<p>This line of research concerns critical infrastructure, knowledge preservation, disaster response, and societal recovery rather than modifying AI models directly.</p>
+<p>Traditional resilience engineering offers established methods, but there is little direct evidence about their effectiveness against threats posed by hypothetical superintelligent systems.</p>
+<p>I think both areas deserve consideration within the broader study of AI existential risks, although their potential contributions remain uncertain.</p>
+<h2>7. Evidence and Uncertainty</h2>
+<div class="table-wrap"><table><tr><th>Research question</th><th>Nature of the evidence</th></tr><tr><td>Goal misgeneralization</td><td>Controlled experiments</td></tr><tr><td>Hidden behaviors and alignment faking</td><td>Experiments under specific conditions</td></tr><tr><td>Internal mechanisms of neural networks</td><td>Partial empirical explanations</td></tr><tr><td>Weak-to-strong monitoring</td><td>Experiments in limited environments</td></tr><tr><td>Formal safety guarantees</td><td>Conditional on assumptions and specifications</td></tr><tr><td>AI research automation</td><td>Benchmark experiments</td></tr><tr><td>Sustained recursive self-improvement</td><td>Theoretical arguments and evidence for some prerequisite capabilities</td></tr><tr><td>Safety of non-agentic superintelligence</td><td>Architectural proposals and theoretical research</td></tr><tr><td>Closing the intelligence gap through brain–computer interfaces</td><td>Not established</td></tr><tr><td>Civilizational resilience against superintelligence</td><td>Not established</td></tr><tr><td>Probability of AI-induced human extinction</td><td>Highly uncertain</td></tr></table></div>
+<p>The <a href="https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026">International AI Safety Report 2026</a> provides a broader assessment of the scientific evidence.</p>
+<p>Existing research has neither established that AI-induced human extinction is inevitable nor demonstrated that future superintelligent systems can be reliably controlled.</p>
+<h2>8. Questions for Future Research</h2>
+<p>My current research interests include AutoResearch, multi-agent systems, and agentic robotics.</p>
+<p>Several questions I would like to investigate further are:</p>
+<ul><li>Can safety mechanisms scale alongside AI capabilities?</li><li>Are there fundamental limits to weaker systems controlling stronger ones?</li><li>Can locally safe AI components be composed into a globally safe system?</li><li>Can AI systems improve themselves while preserving existing safety constraints?</li><li>Can improvements in human capabilities and defensive systems reduce our dependence on successful AI alignment?</li></ul>
+<p>I do not yet have answers to these questions, nor have I decided which of them deserves my long-term research attention.</p>
+<p><em>This essay is a personal research note developed through AI-assisted literature exploration and editing, not a systematic literature review. The depth of engagement with individual sources varies, and the experiments discussed have not been independently reproduced.</em></p></section><hr><section id="chinese" lang="zh-CN"><h2>灾难性 AI 风险研究笔记</h2><p>最近，我花了一些时间了解 AI Safety。</p>
+<p>我关心的问题相对具体：如果人工智能最终发展到远超人类的水平，我们有什么办法防止人类灭绝？</p>
+<p>借助 AI 辅助导读，我初步了解了约80篇次论文、技术报告和相关研究材料，阅读深度不一。这轮学习并没有显著改变我对 AI 风险的判断，但让我对已有的研究路线有了更加具体的认识。</p>
+<h2>1. Alignment 之外</h2>
+<p>我最初的一个疑问是：为什么 AI 会伤害人类？如果人类没有给它这样的任务，它为什么要这样做？</p>
+<p>Instrumental Convergence（工具性趋同）提供了一种可能的解释。</p>
+<p>一个智能体不需要憎恨人类。在某些环境和目标设定下，获取资源、维持自身运行以及避免外部干预，可能有助于它实现原本的目标。</p>
+<p>Turner 等人在 <a href="https://arxiv.org/abs/1912.01683">Optimal Policies Tend to Seek Power</a> 中研究了权力追求的数学基础。不过，其结论依赖特定的环境结构与假设，不能直接推广到所有智能系统。</p>
+<p>即使能够解决这一类问题，Alignment 也不是 AI Safety 的全部。</p>
+<p>Hendrycks 等人在 <a href="https://arxiv.org/abs/2306.12001">An Overview of Catastrophic AI Risks</a> 中将灾难性 AI 风险分为四类：</p>
+<ul><li>Misuse：恶意使用。</li><li>AI Race：竞争压力。</li><li>Organizational Risks：组织风险。</li><li>Rogue AI：AI 自身失控。</li></ul>
+<p>即使 AI 完全服从操作者，恶意使用的风险仍然存在。</p>
+<p>如果研究目标是防止人类灭绝，那么模型的能力、目标、行动权限、部署环境，以及人类社会自身的防御能力，都应该成为研究对象。</p>
+<h2>2. 我们能在多大程度上理解模型？</h2>
+<p>2022年的 <a href="https://arxiv.org/abs/2209.11895">In-context Learning and Induction Heads</a> 研究了 Transformer 中与上下文学习相关的计算机制。研究在小型纯注意力模型中提供了较强的因果证据，而对于包含 MLP 的大型模型，证据主要是相关性的。</p>
+<p>Anthropic 的 <a href="https://transformer-circuits.pub/2023/monosemantic-features/index.html">Towards Monosemanticity</a> 尝试通过稀疏自编码器，将小型 Transformer 的神经网络激活分解为更容易解释的特征。</p>
+<p>但识别内部特征、解释计算机制和可靠判断模型的意图，是三个不同的问题。</p>
+<p>在 <a href="https://proceedings.mlr.press/v162/langosco22a.html">Goal Misgeneralization in Deep Reinforcement Learning</a> 中，研究人员发现，智能体进入分布外环境后，可能保留完成任务的能力，却追求错误的目标。</p>
+<p><a href="https://arxiv.org/abs/2401.05566">Sleeper Agents</a> 研究了人为训练出的隐藏行为能否在后续安全训练中持续存在。</p>
+<p><a href="https://arxiv.org/abs/2412.14093">Alignment Faking in Large Language Models</a> 则发现，在人为构建的训练情境中，Claude 3 Opus 表现出了与维持原有行为偏好相一致的策略性服从。</p>
+<p>这些实验不能证明当前 AI 普遍拥有自主的恶意目标，但说明模型在特定测试环境中的表现，不足以保证其在其他环境中的安全性。</p>
+<p>随着模型能力持续增长，我们理解模型的能力能否同步增长？</p>
+<h2>3. 弱智能能否控制强智能？</h2>
+<p>如果未来 AI 的智能远超人类，人类是否必须变得更加聪明，才能有效监督它？</p>
+<p>某些问题的生成成本与验证成本并不相同。发现一个数学定理可能很困难，但检查一个形式化证明可能相对容易。</p>
+<p><a href="https://arxiv.org/abs/2312.09390">Weak-to-Strong Generalization</a> 研究了如何利用较弱模型提供的监督信号，激发较强模型已经具备的能力。</p>
+<p><a href="https://arxiv.org/abs/2312.06942">AI Control: Improving Safety Despite Intentional Subversion</a> 则研究如何在不完全信任强模型的情况下使用它。</p>
+<p>在编程任务实验中，研究人员使用 GPT-4 作为能力较强但不可信的模型，使用 GPT-3.5 作为能力较弱但被假定可信的模型。有限的可信审查资源由另一个 GPT-4 实例模拟，而非实际的人类审查员。</p>
+<p>实验中的对抗行为来自研究人员构造的红队策略。安全性通过模拟完成5000道编程题时不提交任何带后门答案的概率来衡量。</p>
+<p>在这一特定威胁模型下，部分监测与编辑协议改善了安全性和任务效用之间的权衡。这并不意味着实验中的安全概率可以直接解释为现实世界中的灾难风险。</p>
+<p>Weak-to-Strong Generalization 关注监督信号的泛化，AI Control 关注对不可信模型的行为控制。两者都没有证明弱智能能够控制任意强度的智能。</p>
+<p><a href="https://arxiv.org/abs/2405.06624">Towards Guaranteed Safe AI</a> 提出了另一条路线：通过世界模型、安全规范和验证器建立可检验的安全保证。</p>
+<p>然而，如果无法充分描述现实世界中的安全条件，形式化验证也无法凭空提供保证。</p>
+<h2>4. 超级智能必须是 Agent 吗？</h2>
+<p>当前 AI 系统正在获得越来越多的自主能力，包括长期记忆、工具调用、任务规划和持续执行。</p>
+<p>但理解世界与主动改变世界，并不是同一个问题。</p>
+<p>2025年，Yoshua Bengio 等人在 <a href="https://arxiv.org/abs/2502.15657">Superintelligent Agents Pose Catastrophic Risks: Can Scientist AI Offer a Safer Path?</a> 中提出了 Scientist AI。</p>
+<p>其基本设想是构建能够解释观测、进行概率推断并回答问题的系统，而不是让它自主追求现实世界中的目标。</p>
+<p>更早之前，Eric Drexler 在2019年的 Reframing Superintelligence: Comprehensive AI Services as General Intelligence 中提出了 Comprehensive AI Services（CAIS），设想通过大量专业化 AI 服务实现广泛的智能功能，而非依赖一个统一的超级智能体。</p>
+<p>这两种路线分别从训练目标和系统架构出发，探索高级智能与危险自主性之间的关系。</p>
+<p>但预测模型仍可能被滥用，专业化服务组合后也可能形成具有高度自主性的系统。</p>
+<p>非智能体 AI 并不天然安全。智能与能动性能否被可靠分离，仍然是开放问题。</p>
+<h2>5. 安全能否跟上智能增长？</h2>
+<p>我一直对 Recursive Self-Improvement（RSI）感兴趣。</p>
+<p>如果 AI 能够参与下一代 AI 的研发，那么 AI 的发展速度可能不再完全受限于人类研究员的工作效率。</p>
+<p>METR 的 <a href="https://proceedings.mlr.press/v267/wijk25a.html">RE-Bench</a> 提供了关于 AI 研发能力的实验数据。</p>
+<p>这项研究包含7个机器学习研发环境，收集了61名人类专家进行的71次实验，每次人类实验的时间预算为8小时。</p>
+<p>研究人员通过 best-of-k 方法，在不同总时间预算下比较人类与当时的前沿 AI Agent。</p>
+<div class="table-wrap"><table><tr><th>总时间预算</th><th>Benchmark 得分比较</th></tr><tr><td>2小时</td><td>最佳 AI Agent 约为人类专家的4倍</td></tr><tr><td>8小时</td><td>人类专家略微领先</td></tr><tr><td>32小时</td><td>人类专家约为最佳 AI Agent 的2倍</td></tr></table></div>
+<p>较长的总时间预算可以分配给多次尝试。32小时的比较不代表单个 Agent 连续工作32小时。</p>
+<p>这些倍数衡量的是特定 Benchmark 的得分，而不是整体科研能力。</p>
+<p>这项研究于2024年首次公开，2025年发表于 ICML，不能代表当前前沿模型的能力，也没有证明持续递归自我改进已经实现。</p>
+<p>Marcus Hutter 在2012年的 <a href="https://arxiv.org/abs/1202.6177">Can Intelligence Explode?</a> 中讨论了智能增长与计算速度增长之间的区别。</p>
+<p>即使智能本身没有发生爆炸式增长，更快的计算速度、更大的并行规模和更高的自主性，也可能改变 AI 与人类之间的能力关系。</p>
+<p>一个能够控制当前 AI 的安全系统，在面对能力更强、运行速度更快、部署规模更大的 AI 时，是否仍然有效？</p>
+<h2>6. 模型安全之外</h2>
+<p>如果无法保证所有 AI 系统永远安全，那么增强人类自身的能力是否也是一条安全路线？</p>
+<p>一类相关研究是 Human Augmentation，包括人机协作、认知增强和脑机接口。</p>
+<p>2023年发表于 Nature 的 <a href="https://doi.org/10.1038/s41586-023-06377-x">A High-performance Speech Neuroprosthesis</a> 展示了从神经活动中解码语言、辅助恢复交流能力的可能性。</p>
+<p>但恢复受损功能与提高人类通用智能，是不同的技术目标。目前没有充分证据表明脑机接口能够在短期内缩小人类与高级 AI 之间的通用智能差距。</p>
+<p>另一类研究是 Civilizational Resilience，即文明韧性。</p>
+<p>Seth Baum 在2018年的 <a href="https://irgc.org/wp-content/uploads/2018/12/Baum-for-IRGC-Resilience-Guide-Vol-2-2018.pdf">Resilience to Global Catastrophe</a> 中讨论了人类文明面对全球性灾难时的脆弱性与恢复能力。</p>
+<p>这类研究关注关键基础设施、知识保存、灾难响应和社会恢复，而不是直接改变 AI 模型。</p>
+<p>传统韧性工程已经积累了大量方法，但这些方法能否抵御未来超级智能带来的威胁，仍然缺乏直接证据。</p>
+<p>我认为这两类研究值得被纳入 AI 生存风险的研究视野，但目前还无法判断它们能够在多大程度上降低风险。</p>
+<h2>7. 证据与未知</h2>
+<div class="table-wrap"><table><tr><th>研究问题</th><th>证据性质</th></tr><tr><td>目标错误泛化</td><td>受控实验</td></tr><tr><td>隐藏行为与对齐伪装</td><td>特定条件下的实验</td></tr><tr><td>神经网络内部机制</td><td>部分实证解释</td></tr><tr><td>弱模型监督强模型</td><td>有限任务中的实验</td></tr><tr><td>形式化安全保证</td><td>依赖明确假设与规范</td></tr><tr><td>AI 研发自动化</td><td>Benchmark 实验</td></tr><tr><td>持续递归自我改进</td><td>理论与部分前置能力证据</td></tr><tr><td>非智能体超级智能的安全性</td><td>架构提案与理论研究</td></tr><tr><td>脑机接口缩小通用智能差距</td><td>尚待验证</td></tr><tr><td>文明抵御超级智能灾难</td><td>尚待验证</td></tr><tr><td>AI 导致人类灭绝的概率</td><td>高度不确定</td></tr></table></div>
+<p>关于整体科学证据，可以进一步参考 <a href="https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026">International AI Safety Report 2026</a>。</p>
+<p>现有研究既没有证明 AI 导致人类灭绝是不可避免的，也没有证明未来的超级智能能够被可靠控制。</p>
+<h2>8. 接下来的研究问题</h2>
+<p>我目前关注的研究方向包括 AutoResearch、Multi-Agent Systems 和 Agentic Robotics。</p>
+<p>接下来，我希望进一步理解以下几个问题：</p>
+<ul><li>当 AI 能力持续增长时，安全保障能力能否同步增长？</li><li>弱智能控制强智能是否存在理论上限？</li><li>多个具有局部安全保证的智能系统，能否组成具有全局安全保证的系统？</li><li>AI 能否持续改进自身，同时保持原有的安全约束？</li><li>人类能否通过增强自身能力和防御能力，降低对 AI Alignment 成功的依赖？</li></ul>
+<p>我暂时没有这些问题的答案，也还没有确定哪一个最值得作为长期研究方向。</p>
+<p><em>本文是一份借助 AI 辅助文献探索与编辑形成的个人研究笔记，并非系统性文献综述。相关材料的阅读深度不一，文中涉及的实验尚未进行独立复现。</em></p></section><footer><a href="/">Home / 主页</a> · <a href="#english">English</a> · <a href="#chinese">中文</a></footer></main></body></html>
