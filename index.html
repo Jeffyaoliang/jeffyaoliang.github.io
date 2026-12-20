@@ -7,6 +7,7 @@
 		<meta name="google-site-verification" content="yy_3iiS_X6pJdegdwitJMrH0LRLHXwpjrV9RKLXxKjg">
 		<meta name="google-site-verification" content="yy_3iiS_X6pJdegdwitJMrH0LRLHXwpjrV9RKLXxKjg">
 		<link rel="stylesheet" href="./files/jemdoc.css" type="text/css">
+		<link rel="stylesheet" href="./files/publications.css" type="text/css">
 		<title>卞耀亮 Yaoliang Bian | Embodied AI · Westlake & SLAI</title>
 		<style>
 			table {
@@ -219,7 +220,7 @@ I have won a second prize in the <strong>Robogame</strong> at USTC.<br>
 <h2>Recent Work / 近期工作</h2>
 
 <article id="memaff">
-<h3>MemAff: Retrieving and Grounding Affordances from Visual Memory</h3>
+<h3><a href="./research/memaff.html">MemAff: Retrieving and Grounding Affordances from Visual Memory</a></h3>
 <p><strong>First-author paper accepted to ICLR 2027.</strong> My work studies memory-grounded affordance prediction: retrieving the frame containing an intended object from a long visual history and localizing that object at the pixel level. MemAff combines coarse retrieval, VLM reranking, and visual grounding; MemAff-Bench evaluates retrieval and localization jointly across real-world video sources.</p>
 <p lang="zh-CN"><strong>第一作者论文已获 ICLR 2027 录用。</strong>研究如何根据意图指令，从长期视觉记忆中检索目标物体所在的帧并完成像素级定位。方法结合粗检索、多模态模型重排序与视觉定位，并构建 MemAff-Bench 进行端到端评估。</p>
 </article>
@@ -238,10 +239,20 @@ I have won a second prize in the <strong>Robogame</strong> at USTC.<br>
 <p><a href="https://benchmark-radar.org/">Live dashboard</a> · <a href="https://github.com/ktwu01/benchmark-radar">Upstream code</a> · <a href="./research/benchmark-radar.html">Project &amp; paper details</a></p>
 </article>
 <h2 id="publications">Publications / 论文</h2>
-<article id="memaff-paper">
-<h3><a href="https://openreview.net/forum?id=9Qpnzx8pbZ">MemAff: Retrieving and Grounding Affordances from Visual Memory</a></h3>
-<p><strong>Yaoliang Bian</strong> (first author)</p>
-<p><em>International Conference on Learning Representations (ICLR), 2027.</em> Accepted.</p>
+<article class="publication-card" id="memaff-paper" aria-labelledby="memaff-paper-title">
+<a class="publication-card-thumbnail" href="./research/memaff.html" aria-label="View the MemAff project">
+<img src="./assets/images/memaff-overview.webp" width="1500" height="566" loading="lazy" decoding="async" alt="MemAff retrieves an earlier view of a plate and highlights its pixels with a mask.">
+</a>
+<div class="publication-card-body">
+<h3 id="memaff-paper-title"><a href="./research/memaff.html">MemAff: Retrieving and Grounding Affordances from Visual Memory</a></h3>
+<p class="publication-meta"><span class="publication-venue">ICLR 2027</span> <span>Accepted</span></p>
+<p><strong>Yaoliang Bian</strong>, Zixin Zhang, Zhe Liu, Haibin Ling, Ying-Cong Chen</p>
+<div class="publication-links" role="group" aria-label="MemAff resources">
+<a href="https://openreview.net/forum?id=9Qpnzx8pbZ">Paper</a>
+<a href="https://openreview.net/attachment?id=9Qpnzx8pbZ&amp;name=supplementary_material" title="Download the supplementary code ZIP on OpenReview">Code</a>
+<a href="./research/memaff.html">Project</a>
+</div>
+</div>
 </article>
 <article id="benchmark-radar-paper">
 <h3><a href="https://arxiv.org/abs/2609.11115">Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation</a></h3>

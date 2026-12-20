@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MemAff | Retrieving and Grounding Affordances from Visual Memory</title>
+  <meta name="description" content="MemAff and MemAff-Bench study how embodied agents retrieve past observations and localize task-relevant objects. Accepted to ICLR 2027.">
+  <link rel="canonical" href="https://jeffyaoliang.github.io/research/memaff.html">
+  <link rel="stylesheet" href="../files/publications.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MemAff: Retrieving and Grounding Affordances from Visual Memory">
+  <meta property="og:url" content="https://jeffyaoliang.github.io/research/memaff.html">
+  <meta property="og:image" content="https://jeffyaoliang.github.io/assets/images/memaff-overview.webp">
+  <meta name="citation_title" content="MemAff: Retrieving and Grounding Affordances from Visual Memory">
+  <meta name="citation_author" content="Yaoliang Bian">
+  <meta name="citation_author" content="Zixin Zhang">
+  <meta name="citation_author" content="Zhe Liu">
+  <meta name="citation_author" content="Haibin Ling">
+  <meta name="citation_author" content="Ying-Cong Chen">
+  <meta name="citation_conference_title" content="International Conference on Learning Representations">
+  <style>
+    body {
+      max-width: 52rem;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+      color: #243247;
+      font: 1.05rem/1.65 Georgia, serif;
+    }
+
+    a { color: #245d9b; }
+    nav { font: 0.9rem/1.4 system-ui, sans-serif; }
+    h1 { margin: 1.2rem 0 0.75rem; font-size: clamp(1.75rem, 5vw, 2.65rem); line-height: 1.14; }
+    h2 { margin: 1.65rem 0 0.4rem; font-size: 1.35rem; }
+    p { margin: 0.5rem 0 0.8rem; }
+
+    figure {
+      margin: 1.6rem 0 0;
+      padding: 0.85rem;
+      border: 1px solid #d9e3f0;
+      border-radius: 0.6rem;
+    }
+
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 0.65rem; color: #40536c; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Site navigation"><a href="../#memaff-paper">← Yaoliang Bian / 卞耀亮</a></nav>
+  <main>
+    <header>
+      <h1>MemAff: Retrieving and Grounding Affordances from Visual Memory</h1>
+      <p class="publication-meta"><span class="publication-venue">ICLR 2027</span> <span>Accepted</span></p>
+      <p><strong>Yaoliang Bian</strong>, Zixin Zhang, Zhe Liu, Haibin Ling, Ying-Cong Chen</p>
+      <div class="publication-links" role="group" aria-label="MemAff resources">
+        <a href="https://openreview.net/forum?id=9Qpnzx8pbZ">Paper</a>
+        <a href="https://openreview.net/attachment?id=9Qpnzx8pbZ&amp;name=supplementary_material">Code (ZIP)</a>
+      </div>
+    </header>
+
+    <figure>
+      <img src="../assets/images/memaff-overview.webp" width="1500" height="566" alt="The current view does not contain the plate. MemAff searches past kitchen views, retrieves a frame that shows the plate, and returns a pixel mask.">
+      <figcaption>Figure 1 from <a href="https://openreview.net/forum?id=9Qpnzx8pbZ">the paper</a>. MemAff finds and segments an object seen earlier in a visual memory.</figcaption>
+    </figure>
+
+    <section aria-labelledby="overview-heading">
+      <h2 id="overview-heading">Overview / 项目简介</h2>
+      <p>When an embodied agent needs an object it saw earlier, it must find the relevant view before it can localize where to act. MemAff takes a natural-language instruction and a visual history, retrieves candidate frames, reranks them with a vision-language model, and predicts an object mask in the selected frame.</p>
+      <p lang="zh-CN">MemAff 研究如何根据意图指令，从过去的视觉观测中找回包含目标物体的画面，再做像素级定位。方法结合候选帧检索、视觉语言模型重排序与分割。</p>
+    </section>
+
+    <section aria-labelledby="benchmark-heading">
+      <h2 id="benchmark-heading">MemAff-Bench</h2>
+      <p>The benchmark contains 3,628 tasks from Ego4D, EPIC-KITCHENS and PAP indoor panoramas. It varies the memory size from 120 to 960 frames and evaluates frame retrieval and segmentation together.</p>
+    </section>
+  </main>
+</body>
+</html>
